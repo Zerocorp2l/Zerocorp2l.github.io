@@ -372,6 +372,14 @@ body{background:var(--paper)}.section{padding-block:clamp(58px,7vw,100px)}.secti
 #randevu .booking-contact-links strong{color:#fff;font-size:clamp(15px,2vw,20px);line-height:1.35;overflow-wrap:anywhere}
 @media(max-width:760px){#randevu .booking-contact-links{max-width:100%;margin-top:24px}#randevu .booking-contact-links .contact-inline{padding:11px 12px}}
 </style>
+<style id="booking-contact-contrast">
+#randevu .booking-contact-links .contact-inline{background:#102e55;color:#fff;border:1px solid #365d8c;box-shadow:0 5px 16px #071a3020;transition:background .2s,border-color .2s,transform .2s}
+#randevu .booking-contact-links .contact-inline:hover{background:#19447a;border-color:#729fd1;transform:translateY(-2px)}
+#randevu .booking-contact-links .contact-inline .logo-mark{background:#284e7d;color:#e4efff}
+#randevu .booking-contact-links .contact-inline small{color:#c5dcf8}
+#randevu .booking-contact-links .contact-inline strong{color:#fff}
+@media(prefers-reduced-motion:reduce){#randevu .booking-contact-links .contact-inline:hover{transform:none}}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -480,25 +488,22 @@ document.getElementById('portrait-prev').onclick=()=>go(active-1);document.getEl
 })();
 </script>
 <!--Start of Tawk.to Script-->
-<script>
+<script data-cfasync="false" type="text/javascript">
 var Tawk_API=window.Tawk_API||{}, Tawk_LoadStart=new Date();
 (function(){
  const btn=document.getElementById('live-chat-launcher'), status=document.getElementById('live-chat-status'), actions=btn.closest('.floating-actions');
- let ready=false, pending=false, timer;
+ let ready=false, requested=false, timer, loader;
  const defaultText='Size nasıl yardımcı olabiliriz?';
  function closed(){actions.classList.remove('chat-open');btn.setAttribute('aria-expanded','false');}
- function opened(){actions.classList.add('chat-open');btn.setAttribute('aria-expanded','true');}
- function hide(){if(typeof Tawk_API.hideWidget==='function')Tawk_API.hideWidget();closed();}
- function launch(){if(!ready)return;pending=false;clearTimeout(timer);status.textContent=defaultText;Tawk_API.showWidget();Tawk_API.maximize();}
- Tawk_API.onBeforeLoad=function(){if(typeof Tawk_API.hideWidget==='function')Tawk_API.hideWidget();};
- Tawk_API.onLoad=function(){ready=true;clearTimeout(timer);if(pending)launch();else hide();};
+ function opened(){requested=true;clearTimeout(timer);actions.classList.add('chat-open');btn.setAttribute('aria-expanded','true');status.textContent=defaultText;}
+ function launch(){if(!ready)return;requested=true;Tawk_API.showWidget();setTimeout(function(){if(requested)Tawk_API.maximize();},150);clearTimeout(timer);timer=setTimeout(function(){if(!Tawk_API.isChatMaximized || !Tawk_API.isChatMaximized()){closed();status.textContent='Sohbeti açmak için tekrar dokunun';}},5000);}
+ Tawk_API.onLoad=function(){ready=true;clearTimeout(timer);if(requested)launch();else if(Tawk_API.isChatMaximized && Tawk_API.isChatMaximized())opened();else Tawk_API.hideWidget();};
  Tawk_API.onChatMaximized=opened;
- Tawk_API.onChatMinimized=hide;
- Tawk_API.onChatHidden=closed;
- Tawk_API.onStatusChange=function(v){if(!pending)status.textContent=v==='online'?'Bir mesaj uzağınızdayız':v==='offline'?'Bize mesaj bırakın':defaultText;};
- let loader=null;
- function load(){if(loader)return;loader=document.createElement('script');loader.async=true;loader.src='https://embed.tawk.to/6b11b50ee2258aa1a4458b4b/1k8uimgcr';loader.charset='UTF-8';loader.setAttribute('crossorigin','*');loader.setAttribute('data-cfasync','false');loader.onerror=function(){loader.remove();loader=null;pending=false;clearTimeout(timer);status.textContent='Bağlantı kurulamadı. Tekrar deneyin.';};document.head.appendChild(loader);}
- btn.addEventListener('click',function(){if(ready){launch();return;}pending=true;status.textContent='Sohbet yükleniyor…';load();clearTimeout(timer);timer=setTimeout(function(){if(!ready)status.textContent='Bağlantı bekleniyor…';},12000);});
+ Tawk_API.onChatMinimized=function(){requested=false;clearTimeout(timer);closed();Tawk_API.hideWidget();};
+ Tawk_API.onChatHidden=function(){if(!requested)closed();};
+ Tawk_API.onStatusChange=function(v){if(!requested)status.textContent=v==='online'?'Bir mesaj uzağınızdayız':v==='offline'?'Bize mesaj bırakın':defaultText;};
+ function load(){if(loader)return;var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];loader=s1;s1.async=true;s1.src='https://embed.tawk.to/6b11b50ee2258aa1a4458b4b/1k8uimgcr';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s1.setAttribute('data-cfasync','false');s1.onerror=function(){s1.remove();loader=null;requested=false;clearTimeout(timer);closed();status.textContent='Bağlantı kurulamadı. Tekrar deneyin.';};s0.parentNode.insertBefore(s1,s0);}
+ btn.addEventListener('click',function(){requested=true;if(ready){launch();return;}status.textContent='Sohbet yükleniyor…';load();clearTimeout(timer);timer=setTimeout(function(){if(!ready)status.textContent='Bağlantı bekleniyor…';},12000);});
  load();
 })();
 </script>
